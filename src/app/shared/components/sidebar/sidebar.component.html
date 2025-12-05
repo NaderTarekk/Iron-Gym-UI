@@ -1,0 +1,47 @@
+<aside [class.sidebar-hidden]="!isOpen" *ngIf="isTokenExist"
+    class="fixed right-0 top-16 h-[calc(100vh-4rem)] w-64 sidebar z-40 md:translate-x-0 overflow-y-auto shadow-xl">
+    <div class="p-6">
+        <div class="mb-6 slide-in-right" *ngIf="isTokenExist">
+            <img src="/create creative logo about Nile Hash Code Solutions (NHC) with simple colors and code picture.jpg" class="rounded-full mb-7" alt="">
+            <h2 class="text-lg font-bold text-gray-700 mb-4">لوحة التحكم</h2>
+        </div>
+
+        <nav class="space-y-2">
+            <a routerLink="/dashboard" routerLinkActive="active" *ngIf="isTokenExist"
+                class="sidebar-item flex items-center space-x-3 space-x-reverse text-gray-700 p-3 rounded-lg slide-in-right delay-1">
+                <span class="text-xl icon-spin">📊</span>
+                <span>الرئيسية</span>
+            </a>
+
+            <a routerLink="/members" routerLinkActive="active" *ngIf="isTokenExist"
+                class="sidebar-item flex items-center space-x-3 space-x-reverse text-gray-700 p-3 rounded-lg slide-in-right delay-2">
+                <span class="text-xl icon-spin">👥</span>
+                <span>إدارة الأعضاء</span>
+            </a>
+
+            <a routerLink="/add-member" routerLinkActive="active" *ngIf="isTokenExist"
+                class="sidebar-item flex items-center space-x-3 space-x-reverse text-gray-700 p-3 rounded-lg slide-in-right delay-2">
+                <span class="text-xl icon-spin"><i class="fa-solid fa-user-plus text-green-700"></i></span>
+                <span>إضافة عضو جديد</span>
+            </a>
+
+            <a routerLink="/reports" routerLinkActive="active" *ngIf="isTokenExist"
+                class="sidebar-item flex items-center space-x-3 space-x-reverse text-gray-700 p-3 rounded-lg slide-in-right delay-2">
+                <span class="text-xl icon-spin"><i class="text-indigo-700 fa-regular fa-newspaper"></i></span>
+                <span>التقارير</span>
+            </a>
+
+            <a routerLink="/scan" routerLinkActive="active" *ngIf="isTokenExist"
+                class="sidebar-item flex items-center space-x-3 space-x-reverse text-gray-700 p-3 rounded-lg slide-in-right delay-2">
+                <span class="text-xl icon-spin"><i class="text-indigo-900 fa-solid fa-barcode"></i></span>
+                <span>مسح الباركود</span>
+            </a>
+
+            <a *ngIf="isTokenExist" routerLinkActive="active" (click)="logout()"
+                class="sidebar-item flex items-center cursor-pointer space-x-3 space-x-reverse text-gray-700 p-3 rounded-lg slide-in-right delay-2">
+                <span class="text-xl icon-spin"><i class="text-red-700 fa-solid fa-right-to-bracket"></i></span>
+                <span>تسجيل خروج</span>
+            </a>
+        </nav>
+    </div>
+</aside>

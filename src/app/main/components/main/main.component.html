@@ -1,0 +1,173 @@
+<!-- Hero Section -->
+<section class="hero-bg relative overflow-hidden" style="min-height: calc(100vh - 4rem);">
+    <!-- Animated Background Elements -->
+    <div class="absolute top-20 right-10 w-32 h-32 bg-green-200 rounded-full opacity-50 float-animation"></div>
+    <div class="absolute bottom-20 left-10 w-40 h-40 bg-green-300 rounded-full opacity-30 float-animation"
+        style="animation-delay: 1s;"></div>
+    <div class="absolute top-1/2 right-1/4 w-24 h-24 bg-green-100 rounded-full opacity-40 float-animation"
+        style="animation-delay: 2s;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <!-- Text Content -->
+            <div class="text-right">
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black mb-6 leading-tight">
+                    <span class="text-slate-800 block text-3xl sm:text-4xl lg:text-5xl mb-2 slide-in-right">اصنع
+                        جسمك</span>
+                    <span class="text-green-600 block slide-in-right delay-2 scale-pulse">المثالي</span>
+                </h1>
+                <p class="text-gray-600 text-lg sm:text-xl mb-8 max-w-lg slide-in-right delay-3">
+                    هنا سنساعدك على بناء جسمك المثالي والعيش بحياتك إلى أقصى حد ممكن
+                </p>
+                <button routerLink="/add-member"
+                    class="gradient-green text-white px-8 py-4 rounded-lg font-bold text-lg btn-animated inline-flex items-center space-x-2 space-x-reverse slide-in-right delay-4 glow-green">
+                    <span>سجل عضو</span>
+                    <span>←</span>
+                </button>
+            </div>
+
+            <!-- Image Section -->
+            <div class="relative">
+                <!--<div
+                     class="relative h-96 lg:h-[500px] bg-gradient-to-br from-green-400 to-green-600 rounded-3xl shadow-2xl overflow-hidden slide-in-left"> -->
+                    <div class="relative h-96 lg:h-[500px]">
+                    <!-- Animated Circles -->
+                    <div class="absolute top-10 right-10 w-20 h-20 bg-white opacity-20 rounded-full float-animation">
+                    </div>
+                    <div class="absolute bottom-20 left-10 w-32 h-32 bg-white opacity-10 rounded-full float-animation"
+                        style="animation-delay: 1.5s;"></div>
+
+                    <!-- Image Placeholder -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center">
+                            <img src="/GYM_Logo2.png" class=" float-animation" style="width: 300px;" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- <section class="bg-white py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+
+        <div *ngIf="isLoading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div *ngFor="let i of [1,2,3,4]" class="stat-card rounded-xl p-6 animate-pulse">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-gray-200 rounded-full"></div>
+                    <div class="w-16 h-6 bg-gray-200 rounded-full"></div>
+                </div>
+                <div class="w-20 h-10 bg-gray-300 rounded mb-2"></div>
+                <div class="w-32 h-4 bg-gray-200 rounded"></div>
+            </div>
+        </div>
+
+        <div *ngIf="!isLoading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div class="stat-card rounded-xl p-6 card-hover slide-in-up delay-1"
+                style="border-right: 4px solid #8b5cf6;">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-4xl " style="animation-duration: 10s;">👥</span>
+                    <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-bold badge-animated">
+                        الكل
+                    </span>
+                </div>
+                <h3 class="text-4xl font-black text-gray-800 mb-2 count-up">
+                    {{ stats.totalMembers }}
+                </h3>
+                <p class="text-gray-600">إجمالي الأعضاء</p>
+            </div>
+
+            <div class="stat-card rounded-xl p-6 card-hover slide-in-up delay-2"
+                style="border-right: 4px solid #eab308;">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-4xl bounce-animation" style="animation-duration: 12s;">💰</span>
+                    <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm font-bold badge-animated">
+                        الشهر
+                    </span>
+                </div>
+                <h3 class="text-4xl font-black text-gray-800 mb-2 count-up">
+                    {{ stats.monthlyRevenue  }}
+                </h3>
+                <p class="text-gray-600">إيرادات الشهر (ج.م)</p>
+            </div>
+
+            <div class="stat-card rounded-xl p-6 card-hover slide-in-up delay-3"
+                style="border-right: 4px solid #22c55e;">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-4xl scale-pulse">✅</span>
+                    <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-bold badge-animated">
+                        نشط
+                    </span>
+                </div>
+                <h3 class="text-4xl font-black text-gray-800 mb-2 count-up">
+                    {{ stats.todayAttendance }}
+                </h3>
+                <p class="text-gray-600">الأعضاء النشيطين</p>
+            </div>
+
+            <div class="stat-card rounded-xl p-6 card-hover slide-in-up delay-4"
+                style="border-right: 4px solid #ef4444;">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-4xl pulse-animation">⚠️</span>
+                    <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-bold pulse-glow2">
+                        عاجل
+                    </span>
+                </div>
+                <h3 class="text-4xl font-black text-gray-800 mb-2 count-up">
+                    {{ stats.expiredSubscriptions }}
+                </h3>
+                <p class="text-gray-600">اشتراكات منتهية</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-6">
+            <button (click)="refreshStats()"
+                class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold transition transform hover:scale-105 inline-flex items-center gap-2">
+                <span>🔄</span>
+                <span>تحديث البيانات</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section *ngIf="!isLoading && stats.totalMembers === 0" class="bg-white py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto text-center">
+        <div class="text-6xl mb-4">📊</div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">لا توجد بيانات</h3>
+        <p class="text-gray-600 mb-6">لم يتم العثور على إحصائيات. تأكد من تشغيل Backend.</p>
+        <button (click)="refreshStats()"
+            class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-bold transition">
+            إعادة المحاولة
+        </button>
+    </div>
+</section> -->
+
+
+<!-- Footer -->
+<footer class="bg-white py-8 px-4 sm:px-6 lg:px-8 border-t-4 border-green-500">
+    <div class="max-w-7xl mx-auto text-center">
+        <div class="flex items-center justify-center space-x-2 space-x-reverse mb-4">
+              <div class="flex items-center space-x-2 space-x-reverse slide-in-right">
+                <span class="text-4xl font-bold flex items-center gap-1">
+                    <span class="text-gray-800 flex items-center gap-1">
+                        GYM
+                        <img src="/GYM_Logo2.png" style="width: 40px;" alt="">
+                    </span>
+                    <span class="text-green-600">IRON</span>
+                </span>
+
+            </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4">© 2025 جميع الحقوق محفوظة - نظام إدارة الجيم</p>
+    </div>
+</footer>
+
+<!-- Scroll to Top Button -->
+<button *ngIf="showScrollTop" (click)="scrollToTop()"
+    class="scroll-top show fixed bottom-6 left-6 gradient-green text-white p-3 rounded-full shadow-2xl z-50 glow-green">
+    <svg class="w-6 h-6 bounce-animation" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+</button>

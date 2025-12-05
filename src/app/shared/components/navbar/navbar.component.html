@@ -1,0 +1,77 @@
+<!-- Top Navigation Bar -->
+<nav class="bg-white fixed w-full top-0 z-50 shadow-lg border-b-4 border-green-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2 space-x-reverse slide-in-right cursor-pointer"
+                routerLink="/dashboard">
+                <span class="text-xl font-bold flex items-center gap-1">
+                    <span class="text-gray-800 flex items-center gap-1">
+                        GYM
+                        <img src="/GYM_Logo2.png" style="width: 40px;" alt="">
+                    </span>
+                    <span class="text-green-600">IRON</span>
+                </span>
+
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 space-x-reverse slide-in-left" routerLink="/login"
+                *ngIf="!isTokenExist">
+                <button (click)="onRegister()"
+                    class="gradient-green text-white px-6 py-2 rounded-lg font-bold btn-animated glow-green">
+                    تسجيل الدخول
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button (click)="toggleMobileMenu()" class="md:hidden menu-btn focus:outline-none text-2xl"
+                [class.active]="isMobileMenuOpen">
+                <div class="w-6 flex flex-col space-y-1.5">
+                    <span class="block w-full h-0.5 bg-green-600"></span>
+                    <span class="block w-full h-0.5 bg-green-600"></span>
+                    <span class="block w-full h-0.5 bg-green-600"></span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div *ngIf="isMobileMenuOpen" class="md:hidden bg-white border-t border-gray-200 mobile-menu-enter">
+        <div class="px-4 pt-2 pb-4 space-y-2">
+            <a routerLink="/dashboard" (click)="closeMobileMenu()" *ngIf="isTokenExist"
+                class="block text-green-600 font-semibold py-2 hover:bg-green-50 px-3 rounded transition">
+                <span class="text-xl icon-spin">📊</span>
+                الرئيسية
+            </a>
+            <a routerLink="/members" (click)="closeMobileMenu()" *ngIf="isTokenExist"
+                class="block text-gray-700 py-2 hover:bg-green-50 px-3 rounded transition">
+                <span class="text-xl icon-spin">👥</span>
+                الأعضاء
+            </a>
+            <a routerLink="/add-member" (click)="closeMobileMenu()" *ngIf="isTokenExist"
+                class="block text-gray-700 py-2 hover:bg-green-50 px-3 rounded transition">
+                <span class="text-xl icon-spin"><i class="fa-solid fa-user-plus text-green-700"></i></span>
+                إضافة عضو جديد
+            </a>
+            <a routerLink="/reports" routerLinkActive="active" *ngIf="isTokenExist"
+                class="sidebar-item flex items-center space-x-3 space-x-reverse text-gray-700 p-3 rounded-lg slide-in-right delay-2">
+                <span class="text-xl icon-spin"><i class="text-indigo-700 fa-regular fa-newspaper"></i></span>
+                <span>التقارير</span>
+            </a>
+            <a routerLink="/scan" routerLinkActive="active" *ngIf="isTokenExist"
+                class="sidebar-item flex items-center space-x-3 space-x-reverse text-gray-700 p-3 rounded-lg slide-in-right delay-2">
+                <span class="text-xl icon-spin"><i class="text-indigo-900 fa-solid fa-barcode"></i></span>
+                <span>مسح الباركود</span>
+            </a>
+            <a *ngIf="!isTokenExist" (click)="logout()"
+                class="sidebar-item flex items-center cursor-pointer space-x-3 space-x-reverse text-gray-700 p-3 rounded-lg slide-in-right delay-2">
+                <span class="text-xl icon-spin"><i class="text-red-700 fa-solid fa-right-to-bracket"></i></span>
+                <span>تسجيل خروج</span>
+            </a>
+            <img src="/create creative logo about Nile Hash Code Solutions (NHC) with simple colors and code picture.jpg"
+                class="rounded-full mb-7 w-48" alt="">
+
+        </div>
+    </div>
+</nav>

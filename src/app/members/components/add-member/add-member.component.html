@@ -1,0 +1,459 @@
+<!-- Add Member Page -->
+<div class="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-100 py-4 sm:py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+
+        <!-- Page Header with Back Button -->
+        <div class="mb-6 sm:mb-8 animate-slideDown">
+            <button (click)="goBack()"
+                class="group flex items-center gap-2 text-green-600 hover:text-green-700 mb-4 sm:mb-6 transition-all transform hover:scale-105">
+                <span class="text-2xl group-hover:translate-x-1 transition-transform">←</span>
+                <span class="font-bold text-base sm:text-lg" routerLink="/members">العودة للأعضاء</span>
+            </button>
+
+            <div class="text-center">
+                <div class="inline-block animate-bounce-slow mb-4">
+                    <span class="text-5xl sm:text-6xl md:text-7xl">{{ editingMember ? '✏️' : '➕' }}</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-800 mb-2 animate-fadeIn">
+                    {{ editingMember ? 'تعديل بيانات العضو' : 'إضافة عضو جديد' }}
+                </h1>
+                <p class="text-gray-600 text-base sm:text-lg animate-fadeIn delay-1">
+                    {{ editingMember ? 'قم بتحديث بيانات العضو' : 'املأ البيانات التالية لإضافة عضو جديد' }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border-4 border-green-500 animate-slideUp">
+
+            <!-- Progress Bar -->
+            <div class="bg-gradient-to-r from-green-500 to-green-600 p-4 sm:p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-white font-bold text-sm sm:text-base">خطوة {{ currentStep }} من 3</span>
+                    <span class="text-white text-sm sm:text-base">{{ getStepProgress() }}%</span>
+                </div>
+                <div class="w-full bg-green-300 rounded-full h-3 overflow-hidden">
+                    <div class="bg-white h-full rounded-full transition-all duration-500 ease-out"
+                        [style.width.%]="getStepProgress()">
+                    </div>
+                </div>
+                <div class="flex justify-between mt-3">
+                    <span class="text-white text-xs sm:text-sm" [class.font-bold]="currentStep === 1">👤 بيانات
+                        شخصية</span>
+                    <span class="text-white text-xs sm:text-sm" [class.font-bold]="currentStep === 2">❤️ بيانات
+                        صحية</span>
+                    <span class="text-white text-xs sm:text-sm" [class.font-bold]="currentStep === 3">📝 الاشتراك</span>
+                </div>
+            </div>
+
+            <!-- Form Steps -->
+            <form (ngSubmit)="onSubmitMember()" class="p-4 sm:p-6 md:p-8">
+
+                <!-- Step 1: Personal Info -->
+                <div *ngIf="currentStep === 1" class="space-y-6 animate-fadeIn">
+                    <div
+                        class="bg-gradient-to-r from-green-50 to-green-100 p-4 sm:p-6 rounded-xl border-r-4 border-green-500 mb-6 animate-slideRight">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 flex items-center gap-3">
+                            <span class="animate-bounce-slow">👤</span>
+                            <span>البيانات الشخصية</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm sm:text-base mt-2">أدخل المعلومات الأساسية للعضو</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <!-- Full Name -->
+                        <div class="sm:col-span-2 animate-slideRight delay-1">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>📝</span>
+                                <span>الاسم الكامل *</span>
+                            </label>
+                            <div class="relative">
+                                <input type="text" [(ngModel)]="memberForm.name" name="name" required
+                                    class="w-full bg-green-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 pr-12 focus:outline-none focus:ring-4 focus:ring-green-300 border-2 border-green-200 transition-all text-base sm:text-lg transform focus:scale-105"
+                                    placeholder="محمد أحمد علي">
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="animate-slideRight delay-2">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>📱</span>
+                                <span>رقم الهاتف *</span>
+                            </label>
+                            <div class="relative">
+                                <input type="tel" [(ngModel)]="memberForm.phone" name="phone" required
+                                    class="w-full bg-green-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 pr-12 focus:outline-none focus:ring-4 focus:ring-green-300 border-2 border-green-200 transition-all text-base sm:text-lg transform focus:scale-105"
+                                    placeholder="01012345678">
+                            </div>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="animate-slideRight delay-3">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>👫</span>
+                                <span>النوع *</span>
+                            </label>
+                            <select [(ngModel)]="memberForm.gender" name="gender" required
+                                class="w-full bg-green-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 focus:outline-none focus:ring-4 focus:ring-green-300 border-2 border-green-200 transition-all text-base sm:text-lg transform focus:scale-105">
+                                <option value="">اختر النوع</option>
+                                <option value="male">ذكر 👨</option>
+                                <option value="female">أنثى 👩</option>
+                            </select>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="sm:col-span-2 animate-slideRight delay-4">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>📍</span>
+                                <span>العنوان</span>
+                            </label>
+                            <div class="relative">
+                                <input type="text" [(ngModel)]="memberForm.address" name="address"
+                                    class="w-full bg-green-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 pr-12 focus:outline-none focus:ring-4 focus:ring-green-300 border-2 border-green-200 transition-all text-base sm:text-lg transform focus:scale-105"
+                                    placeholder="المدينة، الشارع">
+                            </div>
+                        </div>
+
+                        <!-- Profile Image Upload Section -->
+                        <div class="sm:col-span-2 animate-slideRight delay-5">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-3 font-bold flex items-center gap-2">
+                                <span>📷</span>
+                                <span>صورة العضو</span>
+                            </label>
+
+                            <!-- Image Upload Area -->
+                            <div class="flex flex-col items-center gap-4">
+
+                                <!-- Preview Area -->
+                                <div class="relative w-40 h-40 sm:w-48 sm:h-48">
+                                    <!-- Default Avatar -->
+                                    <div *ngIf="!imagePreview"
+                                        class="w-full h-full rounded-full bg-gradient-to-r from-green-100 to-green-200 flex items-center justify-center border-4 border-green-300 shadow-lg">
+                                        <span class="text-6xl sm:text-7xl">
+                                            {{ memberForm.gender === 'male' ? '👨' : memberForm.gender === 'female' ?
+                                            '👩' : '👤' }}
+                                        </span>
+                                    </div>
+
+                                    <!-- Image Preview -->
+                                    <img *ngIf="imagePreview" [src]="imagePreview" alt="صورة العضو"
+                                        class="w-full h-full rounded-full object-cover border-4 border-green-500 shadow-xl animate-zoomIn">
+
+                                    <!-- Remove Button -->
+                                    <button *ngIf="imagePreview" type="button" (click)="removeImage()"
+                                        class="absolute top-0 right-0 bg-red-500 hover:bg-red-600 text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg transform hover:scale-110 transition-all"
+                                        title="حذف الصورة">
+                                        <span class="text-xl">✕</span>
+                                    </button>
+                                </div>
+
+                                <!-- Upload Button -->
+                                <div class="w-full max-w-md">
+                                    <label for="imageUpload"
+                                        class="flex flex-col items-center justify-center w-full h-32 border-2 border-green-300 border-dashed rounded-xl cursor-pointer bg-green-50 hover:bg-green-100 transition-all">
+                                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                            <span class="text-4xl mb-2 animate-bounce-slow">📤</span>
+                                            <p class="mb-2 text-sm sm:text-base text-gray-700">
+                                                <span class="font-semibold">اضغط لرفع صورة</span>
+                                            </p>
+                                            <p class="text-xs text-gray-500">PNG, JPG, GIF (حد أقصى 5MB)</p>
+                                        </div>
+                                        <input id="imageUpload" type="file" class="hidden"
+                                            accept="image/png,image/jpeg,image/jpg,image/gif"
+                                            (change)="onImageSelected($event)" />
+                                    </label>
+                                </div>
+
+                                <!-- Upload Info -->
+                                <div
+                                    class="bg-blue-50 border-r-4 border-blue-500 rounded-lg p-3 text-xs sm:text-sm text-gray-700 max-w-md w-full">
+                                    <p class="flex items-center gap-2">
+                                        <span>💡</span>
+                                        <span>يُنصح باستخدام صورة واضحة بخلفية بيضاء أو ملونة</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Health Info -->
+                <div *ngIf="currentStep === 2" class="space-y-6 animate-fadeIn">
+                    <div
+                        class="bg-gradient-to-r from-red-50 to-pink-100 p-4 sm:p-6 rounded-xl border-r-4 border-red-500 mb-6 animate-slideRight">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 flex items-center gap-3">
+                            <span class="animate-pulse">❤️</span>
+                            <span>البيانات الصحية</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm sm:text-base mt-2">معلومات صحية مهمة لمتابعة الأداء</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                        <!-- Weight -->
+                        <div class="animate-slideRight delay-1">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>⚖️</span>
+                                <span>الوزن (كجم)</span>
+                            </label>
+                            <div class="relative">
+                                <input type="number" [(ngModel)]="memberForm.weight" name="weight"
+                                    class="w-full bg-red-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 focus:outline-none focus:ring-4 focus:ring-red-300 border-2 border-red-200 transition-all text-base sm:text-lg transform focus:scale-105"
+                                    placeholder="75">
+                                <span
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 text-red-600 text-sm">KG</span>
+                            </div>
+                        </div>
+
+                        <!-- Height -->
+                        <div class="animate-slideRight delay-2">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>📏</span>
+                                <span>الطول (سم)</span>
+                            </label>
+                            <div class="relative">
+                                <input type="number" [(ngModel)]="memberForm.height" name="height"
+                                    class="w-full bg-red-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 focus:outline-none focus:ring-4 focus:ring-red-300 border-2 border-red-200 transition-all text-base sm:text-lg transform focus:scale-105"
+                                    placeholder="175">
+                                <span
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 text-red-600 text-sm">CM</span>
+                            </div>
+                        </div>
+
+                        <!-- Body Fat -->
+                        <div class="animate-slideRight delay-3">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>📊</span>
+                                <span>نسبة الدهون %</span>
+                            </label>
+                            <div class="relative">
+                                <input type="number" [(ngModel)]="memberForm.bodyFat" name="bodyFat"
+                                    class="w-full bg-red-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 focus:outline-none focus:ring-4 focus:ring-red-300 border-2 border-red-200 transition-all text-base sm:text-lg transform focus:scale-105"
+                                    placeholder="20">
+                                <span
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 text-red-600 text-xl">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Notes -->
+                    <div class="animate-slideRight delay-4">
+                        <label class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                            <span>📋</span>
+                            <span>أمراض أو حالات صحية</span>
+                        </label>
+                        <div class="relative">
+                            <textarea [(ngModel)]="memberForm.healthNotes" name="healthNotes"
+                                class="w-full bg-red-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 focus:outline-none focus:ring-4 focus:ring-red-300 border-2 border-red-200 transition-all text-base sm:text-lg min-h-[120px] sm:min-h-[150px]"
+                                placeholder="أي أمراض مزمنة، إصابات سابقة، أدوية، حساسية..."></textarea>
+                            <span class="absolute left-4 top-4 text-red-600 text-xl">🩺</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-2 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>هذه المعلومات مهمة لسلامة العضو أثناء التمرين</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Subscription -->
+                <div *ngIf="currentStep === 3" class="space-y-6 animate-fadeIn">
+                    <div
+                        class="bg-gradient-to-r from-blue-50 to-indigo-100 p-4 sm:p-6 rounded-xl border-r-4 border-blue-500 mb-6 animate-slideRight">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 flex items-center gap-3">
+                            <span class="animate-bounce-slow">📝</span>
+                            <span>بيانات الاشتراك</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm sm:text-base mt-2">اختر الباقة المناسبة وأدخل بيانات الدفع</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <!-- Package Type -->
+                        <div class="sm:col-span-2 animate-slideRight delay-1">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>📦</span>
+                                <span>نوع الباقة *</span>
+                            </label>
+                            <select [(ngModel)]="memberForm.package" name="package" required
+                                (change)="onPackageChange()"
+                                class="w-full bg-blue-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 border-2 border-blue-200 transition-all text-base sm:text-lg transform focus:scale-105">
+                                <option value="">اختر الباقة</option>
+                                <option value="نصف شهر">نصف شهر</option>
+                                <option value="شهري عادي">شهري عادي</option>
+                                <option value="3 شهور">⭐ 3 شهور عادي</option>
+                                <option value="6 شهور">🏆 6 شهور</option>
+                                <option value="سنوي">💎 سنوي</option>
+                            </select>
+                        </div>
+
+                        <!-- Start Date -->
+                        <div class="animate-slideRight delay-2">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>📅</span>
+                                <span>تاريخ البداية *</span>
+                            </label>
+                            <input type="date" [(ngModel)]="memberForm.startDate" name="startDate" required
+                                class="w-full bg-blue-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 border-2 border-blue-200 transition-all text-base sm:text-lg transform focus:scale-105">
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="animate-slideRight delay-3">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>💰</span>
+                                <span>المبلغ المدفوع *</span>
+                            </label>
+                            <div class="relative">
+                                <input type="number" [(ngModel)]="memberForm.amount" name="amount" required
+                                    class="w-full bg-blue-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 pr-16 focus:outline-none focus:ring-4 focus:ring-blue-300 border-2 border-blue-200 transition-all text-base sm:text-lg transform focus:scale-105"
+                                    placeholder="800">
+                                <span
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 text-blue-600 font-bold">ج.م</span>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="sm:col-span-2 animate-slideRight delay-4">
+                            <label
+                                class="block text-gray-700 text-sm sm:text-base mb-2 font-bold flex items-center gap-2">
+                                <span>💳</span>
+                                <span>طريقة الدفع *</span>
+                            </label>
+                            <select [(ngModel)]="memberForm.paymentMethod" name="paymentMethod" required
+                                class="w-full bg-blue-50 text-gray-800 rounded-xl px-4 py-3 sm:py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 border-2 border-blue-200 transition-all text-base sm:text-lg transform focus:scale-105">
+                                <option value="">اختر طريقة الدفع</option>
+                                <option value="cash">💵 كاش</option>
+                                <option value="card">💳 فيزا/ماستركارد</option>
+                                <option value="vodafone">📱 فودافون كاش</option>
+                                <option value="instapay">⚡ إنستاباي</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Summary Card -->
+                    <div
+                        class="bg-gradient-to-r from-green-50 to-blue-50 rounded-xl p-4 sm:p-6 border-2 border-dashed border-green-500 animate-slideUp delay-5">
+                        <h4 class="font-bold text-gray-800 text-lg sm:text-xl mb-4 flex items-center gap-2">
+                            <span>📋</span>
+                            <span>ملخص البيانات</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-sm sm:text-base">
+                            <div class="flex items-center gap-2">
+                                <span class="text-gray-600">👤 الاسم:</span>
+                                <span class="font-bold text-gray-800">{{ memberForm.name || '--' }}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-gray-600">📱 الهاتف:</span>
+                                <span class="font-bold text-gray-800">{{ memberForm.phone || '--' }}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-gray-600">📦 الباقة:</span>
+                                <span class="font-bold text-green-600">{{ memberForm.package || '--' }}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-gray-600">💰 المبلغ:</span>
+                                <span class="font-bold text-green-600">{{ memberForm.amount || '--' }} ج.م</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t-2 border-gray-200">
+                    <!-- Previous Button -->
+                    <button type="button" *ngIf="currentStep > 1" (click)="previousStep()"
+                        class="order-2 sm:order-1 flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                        <span class="text-xl">←</span>
+                        <span>السابق</span>
+                    </button>
+
+                    <!-- Cancel Button -->
+                    <button type="button" *ngIf="currentStep === 1" (click)="goBack()"
+                        class="order-2 sm:order-1 flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                        <span class="text-xl">✕</span>
+                        <span>إلغاء</span>
+                    </button>
+
+                    <!-- Next Button -->
+                    <button type="button" *ngIf="currentStep < 3" (click)="nextStep()"
+                        class="order-1 sm:order-2 flex-1 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg transition-all transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 animate-pulse-slow">
+                        <span>التالي</span>
+                        <span class="text-xl mt-1" style="transform: rotate(180deg);">→</span>
+                    </button>
+
+                    <!-- Submit Button -->
+                    <button type="submit" *ngIf="currentStep === 3" [disabled]="isSubmitting"
+                        class="order-1 sm:order-2 flex-1 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg transition-all transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 animate-pulse-slow disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span *ngIf="!isSubmitting">{{ editingMember ? 'حفظ التعديلات' : 'إضافة العضو' }}</span>
+                        <span *ngIf="isSubmitting">جاري الحفظ...</span>
+                        <span class="text-xl">✅</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 animate-slideUp delay-2">
+            <div
+                class="bg-white rounded-xl p-4 shadow-lg border-r-4 border-green-500 transform hover:scale-105 transition-all">
+                <div class="text-3xl mb-2 animate-bounce-slow">💡</div>
+                <h4 class="font-bold text-gray-800 mb-1">نصيحة</h4>
+                <p class="text-xs sm:text-sm text-gray-600">تأكد من إدخال رقم هاتف صحيح للتواصل</p>
+            </div>
+            <div
+                class="bg-white rounded-xl p-4 shadow-lg border-r-4 border-blue-500 transform hover:scale-105 transition-all">
+                <div class="text-3xl mb-2 animate-bounce-slow" style="animation-delay: 0.2s;">🔒</div>
+                <h4 class="font-bold text-gray-800 mb-1">خصوصية</h4>
+                <p class="text-xs sm:text-sm text-gray-600">جميع البيانات محمية ومشفرة</p>
+            </div>
+            <div
+                class="bg-white rounded-xl p-4 shadow-lg border-r-4 border-red-500 transform hover:scale-105 transition-all">
+                <div class="text-3xl mb-2 animate-bounce-slow" style="animation-delay: 0.4s;">⚡</div>
+                <h4 class="font-bold text-gray-800 mb-1">سرعة</h4>
+                <p class="text-xs sm:text-sm text-gray-600">الإضافة تتم فورياً بعد الحفظ</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Animation Modal -->
+<div *ngIf="showSuccessAnimation"
+    class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 backdrop-blur-sm animate-fadeIn">
+    <div class="bg-white rounded-3xl p-8 sm:p-12 text-center max-w-md mx-4 animate-bounceIn">
+        <div class="text-8xl mb-6 animate-bounce-slow">✅</div>
+        <h3 class="text-2xl sm:text-3xl font-black text-gray-800 mb-4">
+            تم بنجاح!
+        </h3>
+        <p class="text-gray-600 text-base sm:text-lg mb-6">
+            {{ editingMember ? 'تم تحديث بيانات العضو بنجاح' : 'تم إضافة العضو الجديد بنجاح' }}
+        </p>
+        <div class="w-16 h-1 bg-green-500 mx-auto rounded-full animate-pulse"></div>
+    </div>
+</div>
+
+<!-- CSS Animations -->
+<style>
+    @keyframes zoomIn {
+        from {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .animate-zoomIn {
+        animation: zoomIn 0.5s ease-out;
+    }
+</style>

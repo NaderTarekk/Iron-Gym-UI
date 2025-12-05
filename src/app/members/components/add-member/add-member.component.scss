@@ -1,0 +1,475 @@
+/* ===========================
+   ANIMATIONS
+   =========================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes bounce-slow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse-slow {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-10deg);
+    }
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.8), 0 0 30px rgba(34, 197, 94, 0.6);
+    }
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===========================
+   ANIMATION CLASSES
+   =========================== */
+
+.animate-fadeIn {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slideDown {
+    animation: slideDown 0.6s ease-out forwards;
+}
+
+.animate-slideUp {
+    animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-slideRight {
+    animation: slideRight 0.6s ease-out forwards;
+}
+
+.animate-slideLeft {
+    animation: slideLeft 0.6s ease-out forwards;
+}
+
+.animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 2s ease-in-out infinite;
+}
+
+.animate-bounceIn {
+    animation: bounceIn 0.8s ease-out forwards;
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+.animate-pulse {
+    animation: pulse-slow 1.5s ease-in-out infinite;
+}
+
+/* ===========================
+   ANIMATION DELAYS
+   =========================== */
+
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+.delay-3 {
+    animation-delay: 0.3s;
+}
+
+.delay-4 {
+    animation-delay: 0.4s;
+}
+
+.delay-5 {
+    animation-delay: 0.5s;
+}
+
+.delay-6 {
+    animation-delay: 0.6s;
+}
+
+/* ===========================
+   RESPONSIVE UTILITIES
+   =========================== */
+
+/* Mobile First - Base Styles */
+body {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Small screens (phones) */
+@media (max-width: 640px) {
+    .animate-slideRight,
+    .animate-slideLeft {
+        animation-duration: 0.4s;
+    }
+    
+    .animate-slideDown,
+    .animate-slideUp {
+        animation-duration: 0.4s;
+    }
+}
+
+/* Medium screens (tablets) */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .animate-slideRight,
+    .animate-slideLeft {
+        animation-duration: 0.5s;
+    }
+}
+
+/* Large screens (desktops) */
+@media (min-width: 1025px) {
+    .animate-slideRight,
+    .animate-slideLeft {
+        animation-duration: 0.6s;
+    }
+}
+
+/* ===========================
+   CUSTOM FORM STYLES
+   =========================== */
+
+input:focus,
+select:focus,
+textarea:focus {
+    transition: all 0.3s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: rgba(34, 197, 94, 0.5);
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #22c55e;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #16a34a;
+}
+
+/* ===========================
+   GRADIENT BACKGROUNDS
+   =========================== */
+
+.gradient-green {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+.gradient-animated {
+    background: linear-gradient(270deg, #22c55e, #16a34a, #15803d);
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+}
+
+/* ===========================
+   HOVER EFFECTS
+   =========================== */
+
+.hover-lift {
+    transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+button {
+    transition: all 0.3s ease;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* ===========================
+   LOADING STATES
+   =========================== */
+
+.loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #22c55e;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===========================
+   RESPONSIVE TEXT SIZES
+   =========================== */
+
+@media (max-width: 640px) {
+    h1 {
+        font-size: 1.875rem; /* 30px */
+    }
+    
+    h2 {
+        font-size: 1.5rem; /* 24px */
+    }
+    
+    h3 {
+        font-size: 1.25rem; /* 20px */
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    h1 {
+        font-size: 2.25rem; /* 36px */
+    }
+    
+    h2 {
+        font-size: 1.875rem; /* 30px */
+    }
+    
+    h3 {
+        font-size: 1.5rem; /* 24px */
+    }
+}
+
+@media (min-width: 1025px) {
+    h1 {
+        font-size: 3rem; /* 48px */
+    }
+    
+    h2 {
+        font-size: 2.25rem; /* 36px */
+    }
+    
+    h3 {
+        font-size: 1.875rem; /* 30px */
+    }
+}
+
+/* ===========================
+   ACCESSIBILITY
+   =========================== */
+
+/* Focus styles for keyboard navigation */
+*:focus-visible {
+    outline: 3px solid #22c55e;
+    outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===========================
+   PRINT STYLES
+   =========================== */
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+    }
+    
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ===========================
+   RTL SUPPORT (Arabic)
+   =========================== */
+
+[dir="rtl"] .animate-slideRight {
+    animation-name: slideLeft;
+}
+
+[dir="rtl"] .animate-slideLeft {
+    animation-name: slideRight;
+}
+
+/* ===========================
+   GLASS MORPHISM EFFECT
+   =========================== */
+
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ===========================
+   SHADOW UTILITIES
+   =========================== */
+
+.shadow-glow-green {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+}
+
+.shadow-glow-green-strong {
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.5);
+}
+
+/* ===========================
+   GRADIENT TEXT
+   =========================== */
+
+.gradient-text {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}

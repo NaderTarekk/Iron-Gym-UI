@@ -37,9 +37,12 @@ export class MemberDetailsComponent implements OnInit {
     });
   }
   getImageUrl(imageUrl: string | undefined): string {
-    if (!imageUrl) return '';
+    if (!imageUrl) return 'assets/images/default-avatar.png';
     if (imageUrl.startsWith('http')) return imageUrl;
-    return `${this.baseUrl}${imageUrl}`;
+
+    // ✅ للـ production - استخدم الـ API URL الحقيقي
+    const apiUrl = 'https://iron-gym.runasp.net'; // غيره للدومين بتاعك
+    return `${apiUrl}${imageUrl}`;
   }
 
   loadMemberDetails(id: any): void {

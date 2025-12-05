@@ -41,7 +41,6 @@ export class LoginComponent {
     // }
 
     this.isLoading = true;
-    console.log(this.email, this.password);
     
     this.authService.login({ email: this.email, password: this.password }).subscribe({
       next: (res) => {

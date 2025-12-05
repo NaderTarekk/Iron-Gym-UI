@@ -12,7 +12,7 @@ export class MembersService {
   private barcodeBuffer = '';
   private barcodeTimeout: any;
   private readonly BARCODE_TIMEOUT = 100;
-  private apiUrl = 'http://iron-gym.runasp.net/api/Members';
+  private apiUrl = 'https://iron-gym.runasp.net/api/Members';
   public barcodeScanned$ = new Subject<string>();
 
   constructor(private http: HttpClient, private router: Router) {

@@ -18,7 +18,7 @@ interface LoginResponse {
   providedIn: 'root'
 })
 export class AuthService {
-private apiUrl = 'http://iron-gym.runasp.net/api/Auth';
+private apiUrl = 'https://iron-gym.runasp.net/api/Auth';
 
   constructor(private http: HttpClient, private router: Router) {}
 

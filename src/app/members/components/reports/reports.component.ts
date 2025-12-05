@@ -61,8 +61,8 @@ export class ReportsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-      if (!localStorage.getItem('iron-gym-token'))
-        this.router.navigate(['/login'])
+    if (!localStorage.getItem('iron-gym-token'))
+      this.router.navigate(['/login'])
     this.checkScreenSize();
     this.setupScrollListener();
     this.loadDashboardStats();
@@ -81,7 +81,7 @@ export class ReportsComponent implements OnInit {
         };
         this.isLoading = false;
       },
-      error: (error:any) => {
+      error: (error: any) => {
         console.error('Error loading dashboard stats:', error);
         this.toastr.error('حدث خطأ في تحميل الإحصائيات');
         this.isLoading = false;
@@ -106,7 +106,7 @@ export class ReportsComponent implements OnInit {
 
     this.service.getPaymentsReport(params.startDate, params.endDate, params.paymentMethod, params.period).subscribe({
       next: (response: any) => {
-        
+
         this.summary = response.summary || { totalAmount: 0, totalCount: 0, averageAmount: 0, period: this.filterPeriod, startDate: null, endDate: null };
         this.payments = response.payments || [];
         this.paymentMethodBreakdown = response.paymentMethodBreakdown || [];
@@ -115,7 +115,7 @@ export class ReportsComponent implements OnInit {
         this.showReportSection = true;
         this.isLoadingReport = false;
       },
-      error: (error:any) => {
+      error: (error: any) => {
         console.error('Error loading report:', error);
         this.toastr.error('حدث خطأ في تحميل التقرير');
         this.isLoadingReport = false;
@@ -317,7 +317,7 @@ export class ReportsComponent implements OnInit {
 
   exportToExcel(): void {
     this.service.exportReport(this.startDate, this.endDate, this.filterPaymentMethod).subscribe({
-      next: (data:any) => {
+      next: (data: any) => {
         const csvData = this.convertToCSV(data);
         const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
         const url = window.URL.createObjectURL(blob);
@@ -328,7 +328,7 @@ export class ReportsComponent implements OnInit {
         window.URL.revokeObjectURL(url);
         this.toastr.success('تم تصدير التقرير بنجاح');
       },
-      error: (error:any) => {
+      error: (error: any) => {
         console.error('Error exporting report:', error);
         this.toastr.error('حدث خطأ أثناء تصدير التقرير');
       }

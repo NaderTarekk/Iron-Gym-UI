@@ -7,8 +7,8 @@ import { Observable } from 'rxjs';
 })
 export class MainService {
 
-  private apiUrl = 'http://iron-gym.runasp.net/api/Members';
-  private apiUrl2 = 'http://iron-gym.runasp.net/api';
+  private apiUrl = 'https://iron-gym.runasp.net/api/Members';
+  private apiUrl2 = 'https://iron-gym.runasp.net/api';
   constructor(private http: HttpClient) { }
 
   getDashboardStats() {

@@ -98,7 +98,7 @@ export class MembersComponent implements OnInit {
 
   ngOnInit(): void {
     if (!localStorage.getItem('iron-gym-token'))
-        this.router.navigate(['/login'])
+      this.router.navigate(['/login'])
     this.loadAllMembers();
     this.loadStats();
     this.calculateExpiringMembers();
@@ -108,11 +108,13 @@ export class MembersComponent implements OnInit {
    * Get full image URL
    */
   getImageUrl(imageUrl: string | undefined): string {
-    if (!imageUrl) return '';
+    if (!imageUrl) return 'assets/images/default-avatar.png';
     if (imageUrl.startsWith('http')) return imageUrl;
-    return `${this.baseUrl}${imageUrl}`;
-  }
 
+    // ✅ للـ production - استخدم الـ API URL الحقيقي
+    const apiUrl = 'https://iron-gym.runasp.net'; // غيره للدومين بتاعك
+    return `${apiUrl}${imageUrl}`;
+  }
   /**
    * Handle image load error
    */

@@ -33,5 +33,6 @@ export class NavbarComponent {
 
   logout(){
     localStorage.removeItem('iron-gym-token')
+    window.location.reload()
   }
 }

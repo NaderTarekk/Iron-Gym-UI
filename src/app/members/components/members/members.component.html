@@ -309,12 +309,13 @@
                             <td class="p-4">
                                 <div class="flex items-center gap-3">
                                     <div *ngIf="!member.profileImageUrl"
-                                        class="w-10 h-10 gradient-green rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
-                                        {{ member.name.charAt(0) }}
+                                        class="w-10 h-10 gradient-green  object-cover border-4 border-green-500 rounded-full flex items-center justify-center  font-bold">
+                                        <!-- {{ member.name.charAt(0) }} -->
+                                          <img src="./user.png" alt="">
                                     </div>
                                     <img *ngIf="member.profileImageUrl" [src]="getImageUrl(member.profileImageUrl)"
                                         (error)="handleImageError($event)"
-                                        class="w-12 h-12 rounded-full object-cover border-2 border-green-500"
+                                        class="w-12 h-12 rounded-full object-cover border-4 border-green-500"
                                         [alt]="member.name">
                                     <div>
                                         <span class="font-bold text-gray-800 text-base block">{{ member.name }}</span>

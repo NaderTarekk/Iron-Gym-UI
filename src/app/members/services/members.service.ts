@@ -36,6 +36,11 @@ export class MembersService {
     return this.http.get(`${this.apiUrl}/today`);
   }
 
+  
+  // إضافة method جديدة للتجديد
+  renewMembership(memberId: number, renewData: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/${memberId}/renew`, renewData);
+  }
   // 🔥 Barcode Scanner
   private initializeBarcodeListener(): void {
     document.addEventListener('keypress', (event: KeyboardEvent) => {

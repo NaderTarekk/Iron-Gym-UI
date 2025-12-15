@@ -26,12 +26,13 @@
                         </svg>
                     </button>
 
-                    <div class="mb-4">
-                        <div class="mx-auto h-24 w-24 bg-white rounded-full flex items-center justify-center shadow-lg">
-                            <span class="text-5xl"><img class=" rounded-full"
-                                    [src]="getImageUrl(member.profileImageUrl)" alt=""></span>
+                    <div class="mb-4 flex justify-center">
+                        <div class="h-24 w-24 rounded-full overflow-hidden shadow-lg">
+                            <img [src]="getImageUrl(member.profileImageUrl)" alt="profile"
+                                class="h-full w-full object-cover" />
                         </div>
                     </div>
+
                     <h1 class="text-3xl font-black text-white mb-2">{{ member.name }}</h1>
                     <p class="text-green-100">عضو رقم: #{{ member.id }}</p>
                 </div>
